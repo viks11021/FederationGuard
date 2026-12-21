@@ -1,0 +1,10 @@
+{
+  "version": "0.1",
+  "pipelines": {"build-a": ["deploy-a"], "build-b": ["deploy-b"]},
+  "connections": {
+    "alpha": {"issuer":"https://login.microsoftonline.com/example/v2.0","audience":"api://example","subject":"sc://example/demo/a","all_pipelines":false,"pipelines":["build-a"]},
+    "beta": {"issuer":"https://login.microsoftonline.com/example/v2.0","audience":"api://example","subject":"sc://example/demo/b","all_pipelines":false,"pipelines":["build-b"]}
+  },
+  "provider":{"issuer":"https://login.microsoftonline.com/example/v2.0","audiences":["api://example"],"mapping":"assertion.sub","enabled":true},
+  "accounts":{"deploy-a":{"subjects":["sc://example/demo/a"]},"deploy-b":{"subjects":["sc://example/demo/b"]}}
+}

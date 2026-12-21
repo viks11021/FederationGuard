@@ -24,3 +24,4 @@ jobs:
       - run: mypy
       - run: python -m pytest -q
       - run: federationguard --version
+      - run: federationguard scan examples/isolation.json --fail-on-findings --format markdown

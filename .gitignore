@@ -17,3 +17,8 @@ inventory/
 .vscode/*
 !.vscode/settings.json
 !.vscode/extensions.json
+*.local.json
+*.tf.json
+*.sarif
+scope.json
+!docs/schemas/scope.json
