@@ -1,0 +1,127 @@
+{
+  "$defs": {
+    "Azure": {
+      "additionalProperties": false,
+      "properties": {
+        "organization": {
+          "maxLength": 2048,
+          "pattern": "^[A-Za-z0-9_-]{1,128}$",
+          "title": "Organization",
+          "type": "string"
+        },
+        "project": {
+          "maxLength": 2048,
+          "pattern": "^[A-Za-z0-9_-]{1,128}$",
+          "title": "Project",
+          "type": "string"
+        },
+        "endpoints": {
+          "patternProperties": {
+            "^[a-z][a-z0-9-]{0,39}$": {
+              "maxLength": 2048,
+              "pattern": "^[A-Za-z0-9_-]{1,128}$",
+              "type": "string"
+            }
+          },
+          "propertyNames": {
+            "maxLength": 2048
+          },
+          "title": "Endpoints",
+          "type": "object"
+        },
+        "pipeline_ids": {
+          "patternProperties": {
+            "^[a-z][a-z0-9-]{0,39}$": {
+              "type": "integer"
+            }
+          },
+          "propertyNames": {
+            "maxLength": 2048
+          },
+          "title": "Pipeline Ids",
+          "type": "object"
+        }
+      },
+      "required": [
+        "organization",
+        "project",
+        "endpoints",
+        "pipeline_ids"
+      ],
+      "title": "Azure",
+      "type": "object"
+    },
+    "Google": {
+      "additionalProperties": false,
+      "properties": {
+        "number": {
+          "maxLength": 2048,
+          "pattern": "^[0-9]+$",
+          "title": "Number",
+          "type": "string"
+        },
+        "pool": {
+          "maxLength": 2048,
+          "pattern": "^[A-Za-z0-9_-]{1,128}$",
+          "title": "Pool",
+          "type": "string"
+        },
+        "provider": {
+          "maxLength": 2048,
+          "pattern": "^[A-Za-z0-9_-]{1,128}$",
+          "title": "Provider",
+          "type": "string"
+        },
+        "accounts": {
+          "patternProperties": {
+            "^[a-z][a-z0-9-]{0,39}$": {
+              "maxLength": 2048,
+              "pattern": "^[a-z0-9-]+@[a-z0-9-]+\\.iam\\.gserviceaccount\\.com$",
+              "type": "string"
+            }
+          },
+          "propertyNames": {
+            "maxLength": 2048
+          },
+          "title": "Accounts",
+          "type": "object"
+        }
+      },
+      "required": [
+        "number",
+        "pool",
+        "provider",
+        "accounts"
+      ],
+      "title": "Google",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "azure": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Azure"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "google": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Google"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "title": "Scope",
+  "type": "object"
+}

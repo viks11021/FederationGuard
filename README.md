@@ -1,13 +1,12 @@
 # FederationGuard
 
-FederationGuard aims to help teams answer a question before deployment: can an
-Azure DevOps pipeline obtain access to a Google Cloud resource through workload
-identity federation?
+FederationGuard models which Azure DevOps pipelines can use Google Cloud
+service accounts through workload identity federation. Compare direct trust
+paths with the accounts each pipeline is expected to use.
 
-The v0.1 plan covers read-only inventory, a trust graph, rules FG-001 through
-FG-005 and reports distinguishing allowed, denied and unknown paths.
-
-**Status:** Repository setup. No cloud connections or trust decisions yet.
+**v0.1 development preview.** Offline by default. Live inputs have been tested
+with simulated API responses only. Results describe the supplied configuration.
+They cannot establish effective access in a cloud environment.
 
 ## Licence
 
@@ -29,8 +28,30 @@ On Windows use `py -m venv .venv` and `.venv\Scripts\Activate.ps1` in PowerShell
 Open the folder in VS Code, install the recommended extensions and select
 the .venv interpreter. The Testing panel discovers pytest tests.
 
-The CLI prints help by default. It accepts only help and version flags.
-It needs no credentials. An unsupported command exits with code 2.
+## Run the isolation demo
+
+```sh
+federationguard scan examples/isolation.json --format markdown
+federationguard scan examples/isolation.json --fail-on-findings
+federationguard schema inventory
+```
+
+| Pipeline | Account 1 | Account 2 |
+| --- | --- | --- |
+| 1 | allowed | denied |
+| 2 | denied | allowed |
+
+In a copy of the example, set alpha's `all_pipelines` to true. Pipeline 2 can
+now use account 1. FG-004 identifies the broad permission and FG-003 reports
+the unexpected path. Set it to null instead to see an unknown result.
+
+JSON includes every route and its evidence. Markdown summarizes paths and
+findings. SARIF 2.1.0 lists warnings and unknowns without source locations.
+Exit codes are 0 for a completed scan, 1 with `--fail-on-findings` when any
+check fails, needs redesign or is unknown, and 2 for input or read errors.
+
+Read the [design and input guide](docs/design.md) and
+[security checklist](SECURITY.md) before using private metadata.
 
 ## Before opening a pull request
 

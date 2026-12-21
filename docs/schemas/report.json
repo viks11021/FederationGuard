@@ -1,0 +1,221 @@
+{
+  "$defs": {
+    "Edge": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "authorization",
+            "federation",
+            "binding"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "allowed",
+            "denied",
+            "unknown"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "fixture",
+            "azure",
+            "gcp",
+            "terraform"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "reason": {
+          "maxLength": 2048,
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "state",
+        "source",
+        "reason"
+      ],
+      "title": "Edge",
+      "type": "object"
+    },
+    "Finding": {
+      "additionalProperties": false,
+      "properties": {
+        "rule": {
+          "enum": [
+            "FG-001",
+            "FG-002",
+            "FG-003",
+            "FG-004",
+            "FG-005"
+          ],
+          "title": "Rule",
+          "type": "string"
+        },
+        "result": {
+          "enum": [
+            "pass",
+            "fail",
+            "unknown",
+            "compatible",
+            "requires-redesign"
+          ],
+          "title": "Result",
+          "type": "string"
+        },
+        "evidence": {
+          "maxLength": 2048,
+          "title": "Evidence",
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "fixture",
+            "azure",
+            "gcp",
+            "terraform"
+          ],
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "rule",
+        "result",
+        "evidence",
+        "source"
+      ],
+      "title": "Finding",
+      "type": "object"
+    },
+    "PathResult": {
+      "additionalProperties": false,
+      "properties": {
+        "pipeline": {
+          "maxLength": 2048,
+          "pattern": "^[a-z][a-z0-9-]{0,39}$",
+          "title": "Pipeline",
+          "type": "string"
+        },
+        "account": {
+          "maxLength": 2048,
+          "pattern": "^[a-z][a-z0-9-]{0,39}$",
+          "title": "Account",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "allowed",
+            "denied",
+            "unknown"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "expected": {
+          "title": "Expected",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "pipeline",
+        "account",
+        "state",
+        "expected"
+      ],
+      "title": "PathResult",
+      "type": "object"
+    },
+    "Route": {
+      "additionalProperties": false,
+      "properties": {
+        "pipeline": {
+          "maxLength": 2048,
+          "pattern": "^[a-z][a-z0-9-]{0,39}$",
+          "title": "Pipeline",
+          "type": "string"
+        },
+        "account": {
+          "maxLength": 2048,
+          "pattern": "^[a-z][a-z0-9-]{0,39}$",
+          "title": "Account",
+          "type": "string"
+        },
+        "connection": {
+          "maxLength": 2048,
+          "pattern": "^[a-z][a-z0-9-]{0,39}$",
+          "title": "Connection",
+          "type": "string"
+        },
+        "edges": {
+          "items": {
+            "$ref": "#/$defs/Edge"
+          },
+          "title": "Edges",
+          "type": "array"
+        },
+        "state": {
+          "enum": [
+            "allowed",
+            "denied",
+            "unknown"
+          ],
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "pipeline",
+        "account",
+        "connection",
+        "edges",
+        "state"
+      ],
+      "title": "Route",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": "0.1",
+      "default": "0.1",
+      "title": "Version",
+      "type": "string"
+    },
+    "paths": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/PathResult"
+      },
+      "title": "Paths",
+      "type": "array"
+    },
+    "routes": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Route"
+      },
+      "title": "Routes",
+      "type": "array"
+    },
+    "findings": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Finding"
+      },
+      "title": "Findings",
+      "type": "array"
+    }
+  },
+  "title": "Report",
+  "type": "object"
+}

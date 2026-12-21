@@ -1,0 +1,272 @@
+{
+  "$defs": {
+    "Account": {
+      "additionalProperties": false,
+      "properties": {
+        "subjects": {
+          "anyOf": [
+            {
+              "items": {
+                "maxLength": 2048,
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Subjects"
+        },
+        "wildcard": {
+          "default": false,
+          "title": "Wildcard",
+          "type": "boolean"
+        },
+        "incomplete": {
+          "default": false,
+          "title": "Incomplete",
+          "type": "boolean"
+        },
+        "source": {
+          "default": "fixture",
+          "enum": [
+            "fixture",
+            "azure",
+            "gcp",
+            "terraform"
+          ],
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "title": "Account",
+      "type": "object"
+    },
+    "Connection": {
+      "additionalProperties": false,
+      "properties": {
+        "issuer": {
+          "anyOf": [
+            {
+              "maxLength": 2048,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Issuer"
+        },
+        "audience": {
+          "anyOf": [
+            {
+              "maxLength": 2048,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Audience"
+        },
+        "subject": {
+          "anyOf": [
+            {
+              "maxLength": 2048,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Subject"
+        },
+        "all_pipelines": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "All Pipelines"
+        },
+        "pipelines": {
+          "anyOf": [
+            {
+              "items": {
+                "maxLength": 2048,
+                "pattern": "^[a-z][a-z0-9-]{0,39}$",
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pipelines"
+        },
+        "source": {
+          "default": "fixture",
+          "enum": [
+            "fixture",
+            "azure",
+            "gcp",
+            "terraform"
+          ],
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "title": "Connection",
+      "type": "object"
+    },
+    "Provider": {
+      "additionalProperties": false,
+      "properties": {
+        "issuer": {
+          "anyOf": [
+            {
+              "maxLength": 2048,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Issuer"
+        },
+        "audiences": {
+          "anyOf": [
+            {
+              "items": {
+                "maxLength": 2048,
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Audiences"
+        },
+        "mapping": {
+          "anyOf": [
+            {
+              "maxLength": 2048,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mapping"
+        },
+        "enabled": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Enabled"
+        },
+        "conditional": {
+          "default": false,
+          "title": "Conditional",
+          "type": "boolean"
+        },
+        "source": {
+          "default": "fixture",
+          "enum": [
+            "fixture",
+            "azure",
+            "gcp",
+            "terraform"
+          ],
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "title": "Provider",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": "0.1",
+      "title": "Version",
+      "type": "string"
+    },
+    "pipelines": {
+      "patternProperties": {
+        "^[a-z][a-z0-9-]{0,39}$": {
+          "items": {
+            "maxLength": 2048,
+            "pattern": "^[a-z][a-z0-9-]{0,39}$",
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "propertyNames": {
+        "maxLength": 2048
+      },
+      "title": "Pipelines",
+      "type": "object"
+    },
+    "connections": {
+      "patternProperties": {
+        "^[a-z][a-z0-9-]{0,39}$": {
+          "$ref": "#/$defs/Connection"
+        }
+      },
+      "propertyNames": {
+        "maxLength": 2048
+      },
+      "title": "Connections",
+      "type": "object"
+    },
+    "provider": {
+      "$ref": "#/$defs/Provider"
+    },
+    "accounts": {
+      "patternProperties": {
+        "^[a-z][a-z0-9-]{0,39}$": {
+          "$ref": "#/$defs/Account"
+        }
+      },
+      "propertyNames": {
+        "maxLength": 2048
+      },
+      "title": "Accounts",
+      "type": "object"
+    }
+  },
+  "required": [
+    "version",
+    "pipelines",
+    "connections",
+    "provider",
+    "accounts"
+  ],
+  "title": "Inventory",
+  "type": "object"
+}

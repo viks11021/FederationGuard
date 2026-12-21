@@ -28,6 +28,6 @@ def test_information(
 
 def test_reject_unsupported_command(capsys: pytest.CaptureFixture[str]) -> None:
     with pytest.raises(SystemExit) as error:
-        main(["scan"])
+        main(["unsupported"])
     assert error.value.code == 2
-    assert "unrecognized arguments" in capsys.readouterr().err
+    assert "invalid choice" in capsys.readouterr().err
